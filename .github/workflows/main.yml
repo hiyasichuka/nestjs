@@ -26,9 +26,11 @@ jobs:
       - name: push changes
         id: push-changes
         if: steps.git-check.outputs.modified == 'true'
+        env:
+          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
           git config --global user.email "bot@example.com"
           git config --global user.name "bot"
           git remote set-url origin https://x-access-token:${{secrets.GITHUB_TOKEN}}@github.com/${{github.repository}}
           git commit -am "Automated changes"
-          git push origin HEAD:${{github.event.pull_request.head.ref}}
+          git push origin "HEAD:$PR_HEAD_REF"
